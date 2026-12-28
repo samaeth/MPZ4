@@ -9,19 +9,23 @@ import secrets
 from datetime import datetime, timedelta
 from flask_mail import Mail, Message
 import os
+from dotenv import load_dotenv
+load_dotenv()  
+
 
 app = Flask(__name__)
 app.config['MAIL_SERVER'] = 'smtp.gmail.com'
-app.config['MAIL_PORT'] = 587
-app.config['MAIL_USE_TLS'] = True
+app.config['MAIL_PORT'] = os.environ.get('MAIL_PORT', 587)
+app.config['MAIL_USE_TLS'] = True 
 app.config['MAIL_USERNAME'] = os.environ.get('MAIL_USERNAME')
 app.config['MAIL_PASSWORD'] = os.environ.get('MAIL_PASSWORD')
 
-API_KEY = '9363b0c3'
-TRAILER_API_KEY = 'c6c5b0e4790ec22c3baaf45460b1019b'
-app.secret_key = 'a48a928d5a9f35f11114bba8'
-password = quote_plus('Yvl_S@m@el25')
-DATABASE_URL = os.environ.get('DATABASE_URL')
+API_KEY = os.environ.get('API_KEY')
+TRAILER_API_KEY = os.environ.get('TRAILER_API_KEY')
+app.secret_key = os.environ.get('SECRET_KEY')
+password = os.environ.get('password')
+DATABASE_URL = os.environ.get('DATABASE_URL').replace("://", f"://postgres:{password}@")
+
 print(DATABASE_URL)
 bcrypt = Bcrypt(app)
 mail = Mail(app)
@@ -261,4 +265,4 @@ def reset_password(token):
         return redirect(url_for('login'))
     return render_template('reset-password.html', form=form, token=token, messages=get_flashed_messages(with_categories=True))
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run(debug=True, host='0.0.0.0', port=5000)
