@@ -1,8 +1,9 @@
 flask
 flask-bcrypt
 flask-wtf
+flask-mail
 requests
 psycopg2-binary
-email-validator
 gunicorn
-flask-mail
+email-validator
+python-dotenv
