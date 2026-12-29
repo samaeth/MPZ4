@@ -19,6 +19,9 @@ jobs:
 
       - name: Run tests
         run: python -m pytest
+        env:
+          DATABASE_URL: postgresql://localhost:5432/testdb
+          SECRET_KEY: test-secret
 
   build:
     needs: test
